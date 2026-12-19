@@ -6,6 +6,7 @@ import {routing} from '@/i18n/routing';
 import "./globals.css";
 import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
 import JsonLd from '@/components/shared/JsonLd';
+import { Analytics } from '@vercel/analytics/next';
 import {
   DEFAULT_OG_IMAGE,
   SITE_NAME,
@@ -99,6 +100,7 @@ export default async function LocaleLayout({
             {children}
           </ClientLayoutWrapper>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

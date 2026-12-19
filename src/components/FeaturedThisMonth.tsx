@@ -41,7 +41,11 @@ export default async function FeaturedThisMonth({ locale }: { locale: string }) 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
                 src={heroImageUrl} 
-                alt="Podcast Cover" 
+                alt={
+                  latestPodcast
+                    ? `${locale === 'fr' ? latestPodcast.titleFr : latestPodcast.titleEn} — Muse & Medium podcast cover`
+                    : 'Muse & Medium podcast cover'
+                } 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f1115] via-transparent to-transparent" />
@@ -74,7 +78,11 @@ export default async function FeaturedThisMonth({ locale }: { locale: string }) 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
                 src={latestShowcase?.imageUrl || '/showcase-thumb.png'} 
-                alt="Showcase Artwork" 
+                alt={
+                  latestShowcase
+                    ? `${latestShowcase.artistName} — ${locale === 'fr' ? latestShowcase.titleFr : latestShowcase.titleEn} showcase artwork`
+                    : 'Featured artist showcase artwork'
+                } 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
               />
               <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500" />
@@ -108,7 +116,11 @@ export default async function FeaturedThisMonth({ locale }: { locale: string }) 
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img 
                   src={latestEvent.imageUrl} 
-                  alt="Event Banner" 
+                  alt={
+                    latestEvent
+                      ? `${locale === 'fr' ? latestEvent.titleFr : latestEvent.titleEn} — The Village Art Studio event`
+                      : 'Upcoming creative workshop banner'
+                  } 
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
                 />
               ) : (

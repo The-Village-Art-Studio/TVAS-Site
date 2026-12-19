@@ -445,3 +445,95 @@ export function buildShowcaseJsonLd(locale: string, showcase: ShowcaseJsonLdInpu
     },
   };
 }
+
+export interface FaqItemInput {
+  question: string;
+  answer: string;
+}
+
+export function buildFaqJsonLd(items: FaqItemInput[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function buildPodcastEpisodeJsonLd(locale: string, episode: PodcastEpisodeInput) {
+  const isFr = locale === 'fr';
+  const pageUrl = localizedUrl(locale, `/podcast/${episode.id}`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'PodcastEpisode',
+    name: episode.title,
+    description: truncateDescription(episode.description, 300),
+    url: pageUrl,
+    inLanguage: isFr ? 'fr-CA' : 'en-CA',
+    datePublished: episode.createdAt.toISOString(),
+    image: toAbsoluteUrl(episode.imageUrl || '/podcast-cover.png'),
+    partOfSeries: {
+      '@type': 'PodcastSeries',
+      '@id': `${SITE_URL}/#podcast`,
+      name: 'Muse & Medium',
+      url: localizedUrl(locale, '/podcast'),
+    },
+    associatedMedia: {
+      '@type': 'VideoObject',
+      name: episode.title,
+      description: truncateDescription(episode.description, 300),
+      thumbnailUrl: `https://img.youtube.com/vi/${episode.youtubeId}/maxresdefault.jpg`,
+      uploadDate: episode.createdAt.toISOString(),
+      embedUrl: `https://www.youtube.com/embed/${episode.youtubeId}`,
+      contentUrl: episode.listenUrl || `https://www.youtube.com/watch?v=${episode.youtubeId}`,
+    },
+    ...(episode.artist
+      ? {
+          contributor: {
+            '@type': 'Person',
+            name: episode.artist,
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildSingleEventJsonLd(locale: string, event: EventInput) {
+  const pageUrl = localizedUrl(locale, `/workshops/${event.id}`);
+  const startDate =
+    event.eventDate && /^\d{4}-\d{2}-\d{2}/.test(event.eventDate)
+      ? event.eventDate
+      : event.createdAt.toISOString().slice(0, 10);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.title,
+    description: truncateDescription(event.description, 300),
+    startDate,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    image: [toAbsoluteUrl(event.imageUrl || '/la_gloria_interior.jpeg')],
+    url: pageUrl,
+    ...(event.link ? { offers: { '@type': 'Offer', url: event.link, availability: 'https://schema.org/InStock' } } : {}),
+    location: {
+      '@type': 'Place',
+      name: event.location || 'La Gloria Mexican Coffee, Toronto',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_CITY,
+        addressRegion: SITE_REGION,
+        addressCountry: SITE_COUNTRY,
+      },
+    },
+    organizer: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+  };
+}

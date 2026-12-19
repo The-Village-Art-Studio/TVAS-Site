@@ -1,8 +1,7 @@
 import React from 'react';
 import { Calendar, Clock, Users, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import Image from 'next/image';
+import { Link } from '@/i18n/routing';
 
 interface WorkshopCardProps {
   title: string;
@@ -13,6 +12,7 @@ interface WorkshopCardProps {
   description: string;
   cta: string;
   imageUrl?: string;
+  detailsHref?: string;
   externalHref?: string;
 }
 
@@ -25,6 +25,7 @@ export default function WorkshopCard({
   description, 
   cta,
   imageUrl,
+  detailsHref,
   externalHref
 }: WorkshopCardProps) {
   return (
@@ -66,7 +67,13 @@ export default function WorkshopCard({
         </div>
 
         <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors leading-tight">
-          {title}
+          {detailsHref ? (
+            <Link href={detailsHref} className="hover:underline underline-offset-4">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
         </h3>
         <p className="text-primary font-bold text-xs uppercase tracking-widest mb-6">
           {artist}
@@ -76,19 +83,36 @@ export default function WorkshopCard({
           {description}
         </p>
 
-        <Button asChild variant="outline" className="self-start rounded-full px-8 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-lg group/btn">
-          {externalHref ? (
-            <a href={externalHref} target="_blank" rel="noopener noreferrer">
-              {cta}
-              <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+        <div className="flex flex-wrap items-center gap-4">
+          <Button asChild variant="outline" className="self-start rounded-full px-8 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-lg group/btn">
+            {detailsHref ? (
+              <Link href={detailsHref}>
+                {cta}
+                <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+              </Link>
+            ) : externalHref ? (
+              <a href={externalHref} target="_blank" rel="noopener noreferrer">
+                {cta}
+                <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+              </a>
+            ) : (
+              <Link href="/workshops">
+                {cta}
+                <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+              </Link>
+            )}
+          </Button>
+          {detailsHref && externalHref && (
+            <a
+              href={externalHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+            >
+              RSVP ↗
             </a>
-          ) : (
-            <Link href="/workshops">
-              {cta}
-              <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-            </Link>
           )}
-        </Button>
+        </div>
       </div>
     </div>
   );

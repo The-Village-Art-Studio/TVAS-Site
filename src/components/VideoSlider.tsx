@@ -5,6 +5,7 @@ import VideoCard from '@/components/cards/VideoCard';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Episode {
+  id?: string;
   title: string;
   artist: string;
   description: string;
@@ -58,6 +59,7 @@ export default function VideoSlider({ episodes }: VideoSliderProps) {
             style={{ animationDelay: `${index * 100}ms` }}
           >
             <VideoCard 
+              id={episode.id}
               title={episode.title}
               artist={episode.artist}
               description={episode.description}
@@ -86,6 +88,7 @@ export default function VideoSlider({ episodes }: VideoSliderProps) {
             style={{ animationDelay: `${index * 100}ms` }}
           >
             <VideoCard 
+              id={episode.id}
               title={episode.title}
               artist={episode.artist}
               description={episode.description}

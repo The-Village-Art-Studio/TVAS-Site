@@ -12,7 +12,7 @@ export default function Footer() {
         {/* Brand Column */}
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3 mb-8 group">
-            <Image src="/logo.png" width={40} height={40} alt="Logo" className="group-hover:scale-110 transition-transform duration-500" />
+            <Image src="/logo.png" width={40} height={40} alt="The Village Art Studio logo" className="group-hover:scale-110 transition-transform duration-500" />
             <h3 className="text-3xl font-extrabold tracking-tighter">
               {tFooter('brandName')}
             </h3>
@@ -31,6 +31,7 @@ export default function Footer() {
             <Link href="/podcast" className="text-foreground/70 hover:text-primary transition-colors font-bold text-lg">{t('podcast')}</Link>
             <Link href="/showcase" className="text-foreground/70 hover:text-primary transition-colors font-bold text-lg">{t('showcase')}</Link>
             <Link href="/workshops" className="text-foreground/70 hover:text-primary transition-colors font-bold text-lg">{t('workshops')}</Link>
+            <Link href="/members" className="text-foreground/70 hover:text-primary transition-colors font-bold text-lg">{t('members')}</Link>
           </nav>
         </div>
 

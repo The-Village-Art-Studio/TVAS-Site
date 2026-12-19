@@ -1,8 +1,9 @@
 import React from 'react';
-import { Play, Calendar, User, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { User, ArrowRight } from 'lucide-react';
+import { Link } from '@/i18n/routing';
 
 interface VideoCardProps {
+  id?: string;
   title: string;
   artist: string;
   description: string;
@@ -10,6 +11,7 @@ interface VideoCardProps {
 }
 
 export default function VideoCard({ 
+  id,
   title, 
   artist, 
   description, 
@@ -22,6 +24,7 @@ export default function VideoCard({
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}`}
           title={title}
+          loading="lazy"
           className="absolute inset-0 w-full h-full border-0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
@@ -37,22 +40,38 @@ export default function VideoCard({
         </div>
 
         <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors leading-tight">
-          {title}
+          {id ? (
+            <Link href={`/podcast/${id}`} className="hover:underline underline-offset-4">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
         </h3>
         
         <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-3 whitespace-pre-line">
           {description}
         </p>
 
-        <div className="mt-auto pt-6 border-t border-border/50 flex items-center justify-between">
+        <div className="mt-auto pt-6 border-t border-border/50 flex items-center justify-between gap-4">
+           {id ? (
+             <Link
+               href={`/podcast/${id}`}
+               className="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:translate-x-1 transition-transform"
+             >
+               View Episode
+               <ArrowRight size={14} />
+             </Link>
+           ) : (
+             <span />
+           )}
            <a 
              href={`https://www.youtube.com/watch?v=${youtubeId}`}
              target="_blank"
              rel="noopener noreferrer"
-             className="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:translate-x-1 transition-transform"
+             className="text-muted-foreground hover:text-primary font-bold text-[10px] uppercase tracking-widest flex items-center gap-1 transition-colors"
            >
-             Watch on YouTube
-             <ArrowRight size={14} />
+             YouTube ↗
            </a>
         </div>
       </div>

@@ -75,16 +75,16 @@ export default async function ShowcasePage({ params }: { params: Promise<{ local
 
               <div className="relative z-10">
                 <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-[0.2em] mb-6">
-                  {featuredShowcase?.seriesEn} &bull; {featuredShowcase?.monthYear}
+                  {locale === 'fr' ? (featuredShowcase?.seriesFr || featuredShowcase?.seriesEn) : featuredShowcase?.seriesEn} &bull; {featuredShowcase?.monthYear}
                 </div>
                 <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-[1.1]">
                   {featuredShowcase ? featuredShowcase.artistName : 'Featured Artist Name'}
                 </h2>
                 <h3 className="text-xl lg:text-2xl font-black text-primary uppercase tracking-tight mb-6 leading-[1.1]">
-                  {featuredShowcase?.titleEn || 'Showcase Title'}
+                  {locale === 'fr' ? (featuredShowcase?.titleFr || featuredShowcase?.titleEn) : featuredShowcase?.titleEn || 'Showcase Title'}
                 </h3>
                 <p className="text-base text-muted-foreground/80 leading-relaxed mb-8 line-clamp-5 whitespace-pre-line">
-                  {featuredShowcase?.statementEn || "A detailed exploration of this month's featured artist, their creative process, and the specific series being showcased at The Village Art Studio."}
+                  {(locale === 'fr' ? (featuredShowcase?.statementFr || featuredShowcase?.statementEn) : featuredShowcase?.statementEn) || "A detailed exploration of this month's featured artist, their creative process, and the specific series being showcased at The Village Art Studio."}
                 </p>
                 {featuredShowcase && (
                   <Button asChild size="lg" className="h-14 px-8 text-base font-bold rounded-2xl bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 group transition-all duration-500">
@@ -119,8 +119,8 @@ export default async function ShowcasePage({ params }: { params: Promise<{ local
                   <ShowcaseCard 
                     month={showcase.monthYear}
                     artist={showcase.artistName}
-                    medium={showcase.mediumEn}
-                    series={showcase.seriesEn}
+                    medium={locale === 'fr' ? (showcase.mediumFr || showcase.mediumEn) : showcase.mediumEn}
+                    series={locale === 'fr' ? (showcase.seriesFr || showcase.seriesEn) : showcase.seriesEn}
                     imageUrl={showcase.imageUrl || undefined}
                   />
                 </Link>

@@ -543,5 +543,83 @@
         "secondary": "Contactez-nous"
       }
     }
+  },
+  "FAQ": {
+    "home": {
+      "eyebrow": "FAQ",
+      "headline": "Questions Fréquentes sur The Village Art Studio",
+      "items": [
+        {
+          "question": "Qu'est-ce que The Village Art Studio ?",
+          "answer": "The Village Art Studio (TVAS) est une plateforme créative contemporaine bilingue basée à Toronto, en Ontario. Elle met en lumière les artistes locaux grâce au balado Muse & Medium, à des vitrines mensuelles et à des expériences créatives intimes en petit groupe."
+        },
+        {
+          "question": "Où se déroulent les ateliers et expériences TVAS ?",
+          "answer": "Nos expériences de connexion intimes ont lieu dans des espaces communautaires chaleureux à Toronto, principalement en partenariat avec La Gloria Mexican Coffee. La plupart des rencontres accueillent 8 à 12 invités et durent 2,5 à 3 heures."
+        },
+        {
+          "question": "Comment un artiste local de Toronto peut-il être mis en vedette ?",
+          "answer": "Les artistes peuvent nous écrire via la page Contact pour participer au balado Muse & Medium, exposer dans une vitrine mensuelle, animer une expérience créative ou rejoindre le répertoire des Membres du Village."
+        },
+        {
+          "question": "The Village Art Studio est-il réservé aux artistes visuels ?",
+          "answer": "Non. En plus des peintres, photographes et sculpteurs, TVAS accueille des artistes numériques, musiciens, écrivains, créateurs en techniques mixtes et artistes multidisciplinaires de la région de Toronto."
+        }
+      ]
+    },
+    "forArtists": {
+      "eyebrow": "FAQ Artistes",
+      "headline": "Questions sur la Mise en Vedette",
+      "items": [
+        {
+          "question": "Faut-il être représenté par une galerie pour postuler ?",
+          "answer": "Non. The Village Art Studio existe pour amplifier les artistes locaux émergents et indépendants de Toronto. Nous privilégions votre histoire, votre démarche et votre savoir-faire."
+        },
+        {
+          "question": "Quelles sont les opportunités offertes aux artistes ?",
+          "answer": "Les artistes peuvent être invités sur le balado Muse & Medium, bénéficier d'une vitrine mensuelle dédiée, animer un atelier intime chez La Gloria Mexican Coffee et apparaître dans le répertoire des Membres du Village."
+        },
+        {
+          "question": "Comment fonctionne le processus de sélection ?",
+          "answer": "Envoyez un court message via la page Contact en présentant votre travail et vos liens. Notre équipe examine chaque demande, échange avec vous sur vos objectifs et identifie le format le plus adapté."
+        }
+      ]
+    },
+    "workshops": {
+      "eyebrow": "FAQ Expériences",
+      "headline": "À Quoi s'Attendre Lors d'une Rencontre TVAS",
+      "items": [
+        {
+          "question": "Faut-il avoir de l'expérience artistique pour participer ?",
+          "answer": "Pas du tout. Les expériences TVAS sont pensées pour la rencontre et l'échange avec l'artiste — votre curiosité suffit, quel que soit votre niveau."
+        },
+        {
+          "question": "Quelle est la taille des groupes et la durée des séances ?",
+          "answer": "Les rencontres restent volontairement intimes (environ 8 à 12 participants) et durent entre 2,5 et 3 heures pour favoriser des échanges authentiques."
+        },
+        {
+          "question": "Où ont lieu les ateliers TVAS ?",
+          "answer": "Les séances se tiennent dans des lieux communautaires à Toronto, notamment chez notre partenaire La Gloria Mexican Coffee. Les détails et liens d'inscription sont affichés sur chaque page d'expérience."
+        }
+      ]
+    },
+    "partnerships": {
+      "eyebrow": "FAQ Partenariats",
+      "headline": "Collaborer avec The Village Art Studio",
+      "items": [
+        {
+          "question": "Avec qui The Village Art Studio collabore-t-il ?",
+          "answer": "Nous collaborons avec des cafés, des lieux d'accueil, des marques et des organismes communautaires à Toronto qui souhaitent proposer une programmation culturelle authentique portée par des artistes locaux."
+        },
+        {
+          "question": "Que prend en charge TVAS dans un partenariat de lieu ?",
+          "answer": "TVAS gère la curation des artistes, la coordination, la mise en récit et la promotion sur nos canaux, tandis que le lieu partenaire offre l'espace d'accueil."
+        },
+        {
+          "question": "Comment amorcer une discussion de partenariat ?",
+          "answer": "Envoyez votre proposition via notre page Contact ou écrivez à info@tvas.ca en décrivant votre espace, votre marque ou votre projet culturel."
+        }
+      ]
+    }
   }
 }

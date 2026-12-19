@@ -1,10 +1,15 @@
 "use client"
 
 import { useState, useCallback } from "react"
+import dynamic from "next/dynamic"
 import type { BlobMode } from "./shared/LavaLampBackground"
-import LavaLampBackground from "./shared/LavaLampBackground"
 import ModernHeader from "./ModernHeader"
 import Footer from "./Footer"
+
+const LavaLampBackground = dynamic(() => import("./shared/LavaLampBackground"), {
+  ssr: false,
+  loading: () => null,
+})
 
 export default function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const [lavaMode, setLavaMode] = useState<BlobMode>("standard")
@@ -28,9 +33,9 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
         currentLavaMode={lavaMode} 
         nextLavaMode={nextMode} 
       />
-      <main className="relative z-10 min-h-screen">
+      <div className="relative z-10 min-h-screen">
         {children}
-      </main>
+      </div>
       <Footer />
     </>
   )

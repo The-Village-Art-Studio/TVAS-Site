@@ -18,13 +18,13 @@ The Village Art Studio (TVAS) is a bilingual (English and French) contemporary c
 ## Core Programs
 
 ### 1. Muse & Medium Podcast (`https://tvas.ca/en/podcast`)
-Long-form audio/video conversations with local Toronto artists delving into their creative process, struggles, inspirations, and life behind the work. Episodes are published on YouTube and linked from TVAS.
+Long-form audio/video conversations with local Toronto artists delving into their creative process, struggles, inspirations, and life behind the work. Episodes are published on YouTube and have dedicated pages at `https://tvas.ca/en/podcast/{id}` and `https://tvas.ca/fr/podcast/{id}`.
 
 ### 2. Monthly Artist Showcase (`https://tvas.ca/en/showcase`)
-A curated monthly spotlight dedicating sustained visibility to one local artist and their series. Individual showcases are accessible at `https://tvas.ca/en/showcase/{id}` and `https://tvas.ca/fr/showcase/{id}`.
+A curated monthly spotlight dedicating sustained visibility to one local artist and their series. Individual showcases are accessible at `https://tvas.ca/en/showcase/{id}` and `https://tvas.ca/fr/showcase/{id}`, with the full archive at `https://tvas.ca/en/showcase/archive`.
 
 ### 3. Connection Experiences & Workshops (`https://tvas.ca/en/workshops`)
-Intimate, artist-led gatherings (typically 8–12 guests for 2.5–3 hours) held in warm community spaces such as La Gloria Mexican Coffee in Toronto. Designed for conversation and hands-on creativity alongside the featured artist rather than formal classroom instruction.
+Intimate, artist-led gatherings (typically 8–12 guests for 2.5–3 hours) held in warm community spaces such as La Gloria Mexican Coffee in Toronto. Individual event pages are accessible at `https://tvas.ca/en/workshops/{id}` and `https://tvas.ca/fr/workshops/{id}`. Designed for conversation and hands-on creativity alongside the featured artist rather than formal classroom instruction.
 
 ### 4. Village Members Directory (`https://tvas.ca/en/members`)
 Public profiles of participating Toronto-area artists across disciplines including painting, photography, sculpture, digital art, music, writing, mixed media, and multidisciplinary work. Individual artist profiles are accessible at `https://tvas.ca/en/members/{id}` and `https://tvas.ca/fr/members/{id}`.

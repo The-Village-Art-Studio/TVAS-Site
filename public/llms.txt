@@ -12,9 +12,9 @@ Contact: info@tvas.ca
 
 - [Home (EN)](https://tvas.ca/en): Overview of The Village Art Studio, featured podcast, showcase, and upcoming experiences.
 - [Home (FR)](https://tvas.ca/fr): French version of The Village Art Studio homepage.
-- [Muse & Medium Podcast](https://tvas.ca/en/podcast): Long-form conversations with local Toronto artists about their creative process, journeys, and craft.
-- [Monthly Showcase](https://tvas.ca/en/showcase): Dedicated monthly spotlights highlighting one local artist and body of work at a time.
-- [Experiences & Workshops](https://tvas.ca/en/workshops): Intimate, small-group artist-led creative gatherings hosted at La Gloria Mexican Coffee in Toronto.
+- [Muse & Medium Podcast](https://tvas.ca/en/podcast): Long-form conversations with local Toronto artists about their creative process, journeys, and craft (individual episodes at `/en/podcast/{id}`).
+- [Monthly Showcase](https://tvas.ca/en/showcase): Dedicated monthly spotlights highlighting one local artist and body of work at a time (full archive at `/en/showcase/archive`).
+- [Experiences & Workshops](https://tvas.ca/en/workshops): Intimate, small-group artist-led creative gatherings hosted at La Gloria Mexican Coffee in Toronto (individual events at `/en/workshops/{id}`).
 - [Village Members](https://tvas.ca/en/members): Directory of published painters, photographers, sculptors, digital artists, musicians, writers, and multidisciplinary artists in the TVAS community.
 - [About](https://tvas.ca/en/about): Mission, founder story, and core values (True Visibility, Human Connection, Creative Community).
 - [For Artists](https://tvas.ca/en/for-artists): Opportunities for local Toronto artists to be featured on Muse & Medium, exhibit in a monthly showcase, or host a workshop.

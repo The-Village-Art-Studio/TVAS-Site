@@ -6,6 +6,7 @@ import { Handshake, MapPin, Briefcase, Globe, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import JsonLd from '@/components/shared/JsonLd';
+import FaqSection, { type FaqItem } from '@/components/shared/FaqSection';
 import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 const partnerIcons = {
@@ -29,11 +30,13 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 
 export default async function PartnershipsPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  const [t, navT] = await Promise.all([
+  const [t, navT, faqT] = await Promise.all([
     getTranslations({locale, namespace: 'Pages.Partnerships'}),
     getTranslations({locale, namespace: 'Navigation'}),
+    getTranslations({locale, namespace: 'FAQ.partnerships'}),
   ]);
   const partnerTypeKeys = ['venue', 'brand', 'community'] as const;
+  const faqItems = faqT.raw('items') as FaqItem[];
 
   return (
     <main>
@@ -126,6 +129,13 @@ export default async function PartnershipsPage({params}: {params: Promise<{local
           </div>
         </div>
       </section>
+
+      <FaqSection
+        eyebrow={faqT('eyebrow')}
+        headline={faqT('headline')}
+        items={faqItems}
+        className="bg-muted/20 border-t border-border/50"
+      />
 
       <CTABanner 
         eyebrow={t('cta.eyebrow')}

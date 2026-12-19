@@ -83,7 +83,11 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src={heroImageUrl} 
-                  alt="Podcast Hero Cover" 
+                  alt={
+                    featuredPodcast
+                      ? `${locale === 'fr' ? featuredPodcast.titleFr : featuredPodcast.titleEn} — Muse & Medium podcast cover`
+                      : 'Muse & Medium podcast cover'
+                  } 
                   className="absolute inset-0 w-full h-full object-cover" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-foreground" />
@@ -121,11 +125,11 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
           </div>
 
           <VideoSlider episodes={episodes.map(e => ({
+            id: e.id,
             title: locale === 'fr' ? e.titleFr : e.titleEn,
             artist: e.artist,
             description: locale === 'fr' ? e.descriptionFr : e.descriptionEn,
             youtubeId: e.youtubeId,
-            duration: '00:00' // Placeholder
           }))} />
         </div>
       </section>

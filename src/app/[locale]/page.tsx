@@ -5,6 +5,7 @@ import AboutSection from '@/components/AboutSection';
 import ForArtistsSection from '@/components/ForArtistsSection';
 import PartnershipSection from '@/components/PartnershipSection';
 import DoubleCTA from '@/components/DoubleCTA';
+import FaqSection, { type FaqItem } from '@/components/shared/FaqSection';
 import {getTranslations} from 'next-intl/server';
 import {buildPageMetadata} from '@/lib/seo';
 
@@ -30,6 +31,8 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const faqT = await getTranslations({ locale, namespace: 'FAQ.home' });
+  const faqItems = faqT.raw('items') as FaqItem[];
   return (
     <main>
       {/* 1. Hero — The Statement */}
@@ -50,7 +53,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* 6. Partnerships — The Bridge */}
       <PartnershipSection />
 
-      {/* 7. Final CTA — Choose Your Path */}
+      {/* 7. FAQ — Answer Engine Optimization */}
+      <FaqSection
+        eyebrow={faqT('eyebrow')}
+        headline={faqT('headline')}
+        items={faqItems}
+      />
+
+      {/* 8. Final CTA — Choose Your Path */}
       <DoubleCTA />
     </main>
   );

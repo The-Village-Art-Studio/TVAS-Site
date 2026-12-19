@@ -15,6 +15,7 @@ const STATIC_ROUTES: StaticRouteConfig[] = [
   { path: '', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/podcast', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/showcase', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/showcase/archive', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/workshops', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/members', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
@@ -53,13 +54,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   try {
-    const [members, showcases] = await Promise.all([
+    const [members, showcases, podcasts, events] = await Promise.all([
       prisma.member.findMany({
         where: { isPublished: true },
         select: { id: true, updatedAt: true },
         orderBy: { updatedAt: 'desc' },
       }),
       prisma.showcase.findMany({
+        select: { id: true, updatedAt: true },
+        orderBy: { updatedAt: 'desc' },
+      }),
+      prisma.podcast.findMany({
+        select: { id: true, updatedAt: true },
+        orderBy: { updatedAt: 'desc' },
+      }),
+      prisma.event.findMany({
         select: { id: true, updatedAt: true },
         orderBy: { updatedAt: 'desc' },
       }),
@@ -82,6 +91,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           `/showcase/${showcase.id}`,
           showcase.updatedAt,
           'monthly',
+          0.75
+        )
+      );
+    }
+
+    for (const podcast of podcasts) {
+      entries.push(
+        ...buildLocalizedEntries(
+          `/podcast/${podcast.id}`,
+          podcast.updatedAt,
+          'monthly',
+          0.75
+        )
+      );
+    }
+
+    for (const event of events) {
+      entries.push(
+        ...buildLocalizedEntries(
+          `/workshops/${event.id}`,
+          event.updatedAt,
+          'weekly',
           0.75
         )
       );

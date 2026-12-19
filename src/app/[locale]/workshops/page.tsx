@@ -7,6 +7,7 @@ import { Coffee, MapPin, Calendar, Star } from 'lucide-react';
 import prisma from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
 import JsonLd from '@/components/shared/JsonLd';
+import FaqSection, { type FaqItem } from '@/components/shared/FaqSection';
 import {
   buildBreadcrumbJsonLd,
   buildEventsJsonLd,
@@ -29,10 +30,12 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 
 export default async function WorkshopsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [t, navT] = await Promise.all([
+  const [t, navT, faqT] = await Promise.all([
     getTranslations({ locale, namespace: 'Pages.Workshops' }),
     getTranslations({ locale, namespace: 'Navigation' }),
+    getTranslations({ locale, namespace: 'FAQ.workshops' }),
   ]);
+  const faqItems = faqT.raw('items') as FaqItem[];
   
   const events = await prisma.event.findMany({
     orderBy: [
@@ -136,6 +139,7 @@ export default async function WorkshopsPage({ params }: { params: Promise<{ loca
                   description={locale === 'fr' ? event.descriptionFr : event.descriptionEn}
                   cta={t('experiences.cta')}
                   imageUrl={event.imageUrl}
+                  detailsHref={`/workshops/${event.id}`}
                   externalHref={event.link || undefined}
                 />
               </div>
@@ -147,6 +151,13 @@ export default async function WorkshopsPage({ params }: { params: Promise<{ loca
       <QuoteBlock 
         quote={t('quote.text')}
         attribution={t('quote.attribution')}
+      />
+
+      <FaqSection
+        eyebrow={faqT('eyebrow')}
+        headline={faqT('headline')}
+        items={faqItems}
+        className="bg-muted/20 border-t border-border/50"
       />
 
       <CTABanner 
