@@ -18,6 +18,14 @@ type GalleryItem = {
 };
 
 import prisma from '@/lib/prisma';
+import JsonLd from '@/components/shared/JsonLd';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildShowcaseJsonLd,
+  localizedUrl,
+  truncateDescription,
+} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string, id: string}>}) {
   const {locale, id} = await params;
@@ -25,12 +33,35 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
     where: { id }
   });
   
-  if (!showcase) return { title: 'Showcase Not Found' };
+  if (!showcase) {
+    return {
+      title: locale === 'fr' ? 'Vitrine introuvable — The Village Art Studio' : 'Showcase Not Found — The Village Art Studio',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const isFr = locale === 'fr';
+  const showcaseTitle = (isFr && showcase.titleFr) ? showcase.titleFr : showcase.titleEn;
+  const statement = (isFr && showcase.statementFr) ? showcase.statementFr : showcase.statementEn;
+  const title = isFr
+    ? `${showcase.artistName} — ${showcaseTitle} | Vitrine — The Village Art Studio`
+    : `${showcase.artistName} — ${showcaseTitle} | Showcase — The Village Art Studio`;
+  const description = truncateDescription(
+    statement ||
+      (isFr
+        ? `Découvrez la vitrine artistique de ${showcase.artistName} sur The Village Art Studio.`
+        : `Explore the featured showcase by ${showcase.artistName} at The Village Art Studio in Toronto.`)
+  );
   
-  return {
-    title: `${showcase.artistName} Showcase | The Village Art Studio`,
-    description: `View the featured showcase by ${showcase.artistName}.`
-  };
+  return buildPageMetadata({
+    locale,
+    path: `/showcase/${showcase.id}`,
+    title,
+    description,
+    image: showcase.imageUrl || '/showcase-thumb.png',
+    imageAlt: `${showcase.artistName} — ${showcaseTitle}`,
+    type: 'article',
+  });
 }
 
 export default async function ShowcaseDetailsPage({params}: {params: Promise<{locale: string, id: string}>}) {
@@ -43,7 +74,16 @@ export default async function ShowcaseDetailsPage({params}: {params: Promise<{lo
     notFound();
   }
 
-  const t = await getTranslations('Pages.Showcase');
+  const [t, navT] = await Promise.all([
+    getTranslations({ locale, namespace: 'Pages.Showcase' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
+
+  const isFr = locale === 'fr';
+  const showcaseTitle = (isFr && showcase.titleFr) ? showcase.titleFr : showcase.titleEn;
+  const medium = (isFr && showcase.mediumFr) ? showcase.mediumFr : showcase.mediumEn;
+  const series = (isFr && showcase.seriesFr) ? showcase.seriesFr : showcase.seriesEn;
+  const statement = (isFr && showcase.statementFr) ? showcase.statementFr : showcase.statementEn;
 
   let parsedGallery = [];
   try {
@@ -52,6 +92,26 @@ export default async function ShowcaseDetailsPage({params}: {params: Promise<{lo
 
   return (
     <main className="pt-32 lg:pt-40 pb-24">
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: navT('home'), url: localizedUrl(locale) },
+            { name: navT('showcase'), url: localizedUrl(locale, '/showcase') },
+            { name: `${showcase.artistName} — ${showcaseTitle}`, url: localizedUrl(locale, `/showcase/${showcase.id}`) },
+          ]),
+          buildShowcaseJsonLd(locale, {
+            id: showcase.id,
+            title: showcaseTitle,
+            artistName: showcase.artistName,
+            medium,
+            series,
+            statement,
+            monthYear: showcase.monthYear,
+            imageUrl: showcase.imageUrl,
+            createdAt: showcase.createdAt,
+          }),
+        ]}
+      />
       {/* Background Blobs */}
       <div className="absolute top-0 left-0 w-full h-[800px] overflow-hidden pointer-events-none">
         <div className="absolute top-[10%] right-[-10%] w-[40%] h-[50%] bg-primary/10 rounded-full blur-[120px]" />

@@ -1,4 +1,3 @@
-import {useTranslations} from 'next-intl';
 import PageHero from '@/components/shared/PageHero';
 import VideoSlider from '@/components/VideoSlider';
 import CTABanner from '@/components/shared/CTABanner';
@@ -6,19 +5,33 @@ import {getTranslations} from 'next-intl/server';
 import { Mic, Play, Headphones, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import prisma from '@/lib/prisma';
+import JsonLd from '@/components/shared/JsonLd';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildPodcastSeriesJsonLd,
+  localizedUrl,
+} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Pages.Podcast.meta'});
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/podcast',
     title: t('title'),
-    description: t('description')
-  };
+    description: t('description'),
+    image: '/podcast-cover.png',
+    imageAlt: 'Muse & Medium Podcast by The Village Art Studio',
+  });
 }
 
 export default async function PodcastPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Pages.Podcast' });
+  const [t, navT] = await Promise.all([
+    getTranslations({ locale, namespace: 'Pages.Podcast' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
   
   const episodes = await prisma.podcast.findMany({
     orderBy: { createdAt: 'desc' }
@@ -31,6 +44,27 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
 
   return (
     <main>
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: navT('home'), url: localizedUrl(locale) },
+            { name: navT('podcast'), url: localizedUrl(locale, '/podcast') },
+          ]),
+          buildPodcastSeriesJsonLd(
+            locale,
+            episodes.map((e) => ({
+              id: e.id,
+              title: locale === 'fr' ? e.titleFr : e.titleEn,
+              description: locale === 'fr' ? e.descriptionFr : e.descriptionEn,
+              artist: e.artist,
+              youtubeId: e.youtubeId,
+              imageUrl: e.imageUrl,
+              listenUrl: e.listenUrl,
+              createdAt: e.createdAt,
+            }))
+          ),
+        ]}
+      />
       <PageHero 
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

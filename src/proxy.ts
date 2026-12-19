@@ -39,8 +39,9 @@ export const config = {
   matcher: [
     // Match all pathnames except for
     // - … if they start with `/api`, `/_next` or `/_vercel`
-    // - … the ones containing a dot (e.g. `favicon.ico`)
-    '/((?!api|_next|_vercel|.*\\..*).*)',
+    // - … Next.js metadata image routes without file extensions
+    // - … the ones containing a dot (e.g. `favicon.ico`, `sitemap.xml`, `robots.txt`, `llms.txt`)
+    '/((?!api|_next|_vercel|opengraph-image|twitter-image|.*\\..*).*)',
     '/',
     '/(en|fr)/:path*'
   ]

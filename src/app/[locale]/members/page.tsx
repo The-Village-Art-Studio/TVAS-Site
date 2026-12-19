@@ -5,14 +5,18 @@ import { getTranslations } from 'next-intl/server';
 import { Users } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import prisma from '@/lib/prisma';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Pages.Members.meta' });
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/members',
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
 async function getMembers() {
@@ -28,14 +32,22 @@ async function getMembers() {
   }
 }
 
-export default async function MembersPage() {
-  const [members, t] = await Promise.all([
+export default async function MembersPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const [members, t, navT] = await Promise.all([
     getMembers(),
-    getTranslations('Pages.Members'),
+    getTranslations({ locale, namespace: 'Pages.Members' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
   ]);
 
   return (
     <main>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: navT('home'), url: localizedUrl(locale) },
+          { name: navT('members'), url: localizedUrl(locale, '/members') },
+        ])}
+      />
       <PageHero
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

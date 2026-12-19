@@ -1,4 +1,3 @@
-import {useTranslations} from 'next-intl';
 import PageHero from '@/components/shared/PageHero';
 import SectionHeader from '@/components/shared/SectionHeader';
 import CTABanner from '@/components/shared/CTABanner';
@@ -6,6 +5,8 @@ import {getTranslations} from 'next-intl/server';
 import { Sparkles, Mic, ImageIcon, Rocket, MessageCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 const opportunityIcons = {
   podcast: Mic,
@@ -17,19 +18,31 @@ const opportunityIcons = {
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Pages.ForArtists.meta'});
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/for-artists',
     title: t('title'),
-    description: t('description')
-  };
+    description: t('description'),
+  });
 }
 
-export default function ForArtistsPage() {
-  const t = useTranslations('Pages.ForArtists');
+export default async function ForArtistsPage({params}: {params: Promise<{locale: string}>}) {
+  const {locale} = await params;
+  const [t, navT] = await Promise.all([
+    getTranslations({locale, namespace: 'Pages.ForArtists'}),
+    getTranslations({locale, namespace: 'Navigation'}),
+  ]);
   const opportunityKeys = ['podcast', 'showcase', 'workshops', 'community'] as const;
   const steps = t.raw('howItWorks.steps') as any[];
 
   return (
     <main>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: navT('home'), url: localizedUrl(locale) },
+          { name: navT('forArtists'), url: localizedUrl(locale, '/for-artists') },
+        ])}
+      />
       <PageHero 
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

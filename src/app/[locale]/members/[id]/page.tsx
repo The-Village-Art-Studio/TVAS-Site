@@ -6,6 +6,15 @@ import CTABanner from '@/components/shared/CTABanner';
 import { notFound } from 'next/navigation';
 import prisma from '@/lib/prisma';
 import { AppleMusicIcon, FacebookIcon, SpotifyIcon, TidalIcon, YouTubeMusicIcon } from '@/components/icons/StreamingPlatformIcons';
+import JsonLd from '@/components/shared/JsonLd';
+import {
+  buildBreadcrumbJsonLd,
+  buildMemberJsonLd,
+  buildPageMetadata,
+  localizedUrl,
+  truncateDescription,
+  type MemberSocialLinks,
+} from '@/lib/seo';
 
 const TypeIcon = ({ type, size = 14 }: { type: ArtistType; size?: number }) => {
   switch (type) {
@@ -36,48 +45,79 @@ async function getMember(id: string, previewToken?: string) {
 }
 
 export async function generateMetadata({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ preview?: string }> }) {
-  const { id } = await params;
+  const { locale, id } = await params;
   const { preview } = await searchParams;
-  const member = await getMember(id, preview);
-  if (!member) return { title: 'Artist Not Found' };
-  return {
-    title: `${member.name} | The Village Art Studio`,
-    description: `View the artist profile of ${member.name} on The Village Art Studio.`,
+  const [member, t] = await Promise.all([
+    getMember(id, preview),
+    getTranslations({ locale, namespace: 'Pages.Members' }),
+  ]);
+  if (!member) {
+    return {
+      title: locale === 'fr' ? 'Artiste introuvable — The Village Art Studio' : 'Artist Not Found — The Village Art Studio',
+      robots: { index: false, follow: false },
+    };
+  }
+  const statement = locale === 'fr' && member.statementFr ? member.statementFr : member.statementEn;
+  const roleLabel = t(`list.types.${member.type}`);
+  const title = `${member.name} (${roleLabel}) — The Village Art Studio`;
+  const description = truncateDescription(
+    statement ||
+      (locale === 'fr'
+        ? `Découvrez le profil de ${member.name}, ${roleLabel}, sur The Village Art Studio.`
+        : `Discover ${member.name}, ${roleLabel} at The Village Art Studio in Toronto.`)
+  );
+  return buildPageMetadata({
+    locale,
+    path: `/members/${member.id}`,
+    title,
+    description,
+    image: member.imageUrl,
+    imageAlt: `${member.name} — ${roleLabel}`,
+    type: 'profile',
     robots: member.isPublished ? undefined : { index: false, follow: false },
-  };
+  });
 }
 
 export default async function ArtistProfilePage({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ preview?: string }> }) {
   const { id, locale } = await params;
   const { preview } = await searchParams;
-  const [member, t] = await Promise.all([
+  const [member, t, navT] = await Promise.all([
     getMember(id, preview),
-    getTranslations('Pages.Members'),
+    getTranslations({ locale, namespace: 'Pages.Members' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
   ]);
 
   if (!member) notFound();
 
   // Parse social links JSON
-  let socialLinks: {
-    website?: string;
-    facebook?: string;
-    instagram?: string;
-    twitter?: string;
-    tiktok?: string;
-    spotify?: string;
-    appleMusic?: string;
-    youtubeMusic?: string;
-    tidal?: string;
-  } = {};
+  let socialLinks: MemberSocialLinks = {};
   try {
     socialLinks = member.socialLinks ? JSON.parse(member.socialLinks) : {};
   } catch { /* ignore */ }
 
   // Use real statement based on locale, fallback to English
   const statement = locale === 'fr' && member.statementFr ? member.statementFr : member.statementEn;
+  const roleLabel = t(`list.types.${member.type}`);
 
   return (
     <main className="pt-32 lg:pt-40 pb-24">
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: navT('home'), url: localizedUrl(locale) },
+            { name: navT('members'), url: localizedUrl(locale, '/members') },
+            { name: member.name, url: localizedUrl(locale, `/members/${member.id}`) },
+          ]),
+          buildMemberJsonLd(locale, {
+            id: member.id,
+            name: member.name,
+            roleLabel,
+            statement,
+            imageUrl: member.imageUrl,
+            socialLinks,
+          }),
+        ]}
+      />
       {!member.isPublished && (
         <div className="fixed top-0 inset-x-0 z-[100] bg-amber-400 px-4 py-2 text-center text-xs font-black uppercase tracking-widest text-amber-950">
           Draft preview — this profile is not published

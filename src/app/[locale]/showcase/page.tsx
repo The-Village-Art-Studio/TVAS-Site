@@ -1,4 +1,3 @@
-import {useTranslations} from 'next-intl';
 import PageHero from '@/components/shared/PageHero';
 import ShowcaseCard from '@/components/cards/ShowcaseCard';
 import CTABanner from '@/components/shared/CTABanner';
@@ -7,19 +6,28 @@ import { Sparkles, Palette, ArrowRight, Lightbulb, Grid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import prisma from '@/lib/prisma';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Pages.Showcase.meta'});
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/showcase',
     title: t('title'),
-    description: t('description')
-  };
+    description: t('description'),
+    image: '/showcase-thumb.png',
+    imageAlt: 'Monthly Artist Showcase by The Village Art Studio',
+  });
 }
 
 export default async function ShowcasePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Pages.Showcase' });
+  const [t, navT] = await Promise.all([
+    getTranslations({ locale, namespace: 'Pages.Showcase' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
   
   // Fetch from DB
   const allShowcases = await prisma.showcase.findMany({
@@ -31,6 +39,12 @@ export default async function ShowcasePage({ params }: { params: Promise<{ local
 
   return (
     <main>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: navT('home'), url: localizedUrl(locale) },
+          { name: navT('showcase'), url: localizedUrl(locale, '/showcase') },
+        ])}
+      />
       <PageHero 
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

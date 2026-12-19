@@ -1,0 +1,33 @@
+# The Village Art Studio (TVAS)
+
+> The Village Art Studio is a contemporary creative platform based in Toronto, Ontario, Canada that amplifies local artists through long-form podcast conversations (Muse & Medium), curated monthly artist showcases, and intimate artist-led creative experiences hosted with community venue partners including La Gloria Mexican Coffee.
+
+Official website: https://tvas.ca
+Languages: English (https://tvas.ca/en) and French (https://tvas.ca/fr)
+Location: Toronto, Ontario, Canada
+Founder: Jacky Ho
+Contact: info@tvas.ca
+
+## Key Pages
+
+- [Home (EN)](https://tvas.ca/en): Overview of The Village Art Studio, featured podcast, showcase, and upcoming experiences.
+- [Home (FR)](https://tvas.ca/fr): French version of The Village Art Studio homepage.
+- [Muse & Medium Podcast](https://tvas.ca/en/podcast): Long-form conversations with local Toronto artists about their creative process, journeys, and craft.
+- [Monthly Showcase](https://tvas.ca/en/showcase): Dedicated monthly spotlights highlighting one local artist and body of work at a time.
+- [Experiences & Workshops](https://tvas.ca/en/workshops): Intimate, small-group artist-led creative gatherings hosted at La Gloria Mexican Coffee in Toronto.
+- [Village Members](https://tvas.ca/en/members): Directory of published painters, photographers, sculptors, digital artists, musicians, writers, and multidisciplinary artists in the TVAS community.
+- [About](https://tvas.ca/en/about): Mission, founder story, and core values (True Visibility, Human Connection, Creative Community).
+- [For Artists](https://tvas.ca/en/for-artists): Opportunities for local Toronto artists to be featured on Muse & Medium, exhibit in a monthly showcase, or host a workshop.
+- [Partnerships](https://tvas.ca/en/partnerships): Collaboration opportunities for cafés, venues, brands, and community organizations.
+- [Contact](https://tvas.ca/en/contact): Artist inquiries, partnership proposals, and general contact.
+
+## Social Profiles
+
+- Instagram: https://www.instagram.com/tvas.ca/
+- TikTok: https://www.tiktok.com/@tvas.ca
+- Facebook: https://www.facebook.com/profile.php?id=61554590920288
+
+## Additional Resources
+
+- [Extended guide (llms-full.txt)](https://tvas.ca/llms-full.txt)
+- [Sitemap](https://tvas.ca/sitemap.xml)

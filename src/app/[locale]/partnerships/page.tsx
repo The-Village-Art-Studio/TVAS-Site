@@ -1,4 +1,3 @@
-import {useTranslations} from 'next-intl';
 import PageHero from '@/components/shared/PageHero';
 import SectionHeader from '@/components/shared/SectionHeader';
 import CTABanner from '@/components/shared/CTABanner';
@@ -6,6 +5,8 @@ import {getTranslations} from 'next-intl/server';
 import { Handshake, MapPin, Briefcase, Globe, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 const partnerIcons = {
   venue: MapPin,
@@ -16,18 +17,32 @@ const partnerIcons = {
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Pages.Partnerships.meta'});
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/partnerships',
     title: t('title'),
-    description: t('description')
-  };
+    description: t('description'),
+    image: '/la_gloria_interior.jpeg',
+    imageAlt: 'La Gloria Mexican Coffee venue partnership with The Village Art Studio',
+  });
 }
 
-export default function PartnershipsPage() {
-  const t = useTranslations('Pages.Partnerships');
+export default async function PartnershipsPage({params}: {params: Promise<{locale: string}>}) {
+  const {locale} = await params;
+  const [t, navT] = await Promise.all([
+    getTranslations({locale, namespace: 'Pages.Partnerships'}),
+    getTranslations({locale, namespace: 'Navigation'}),
+  ]);
   const partnerTypeKeys = ['venue', 'brand', 'community'] as const;
 
   return (
     <main>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: navT('home'), url: localizedUrl(locale) },
+          { name: navT('partnerships'), url: localizedUrl(locale, '/partnerships') },
+        ])}
+      />
       <PageHero 
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

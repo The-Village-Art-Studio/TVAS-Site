@@ -1,0 +1,56 @@
+# The Village Art Studio (TVAS) — Full Reference
+
+## Summary
+
+The Village Art Studio (TVAS) is a bilingual (English and French) contemporary creative platform founded by Jacky Ho in Toronto, Ontario, Canada. Its mission is to make local artists feel less alone and more celebrated by creating real visibility, storytelling, and in-person community connection.
+
+- Canonical website: https://tvas.ca
+- Default locale: English (`https://tvas.ca/en`)
+- French locale: French (`https://tvas.ca/fr`)
+- Location: Toronto, Ontario, Canada
+- Partner venue for intimate experiences: La Gloria Mexican Coffee, Toronto
+- General & inquiry email: info@tvas.ca
+- Social channels:
+  - Instagram: https://www.instagram.com/tvas.ca/
+  - TikTok: https://www.tiktok.com/@tvas.ca
+  - Facebook: https://www.facebook.com/profile.php?id=61554590920288
+
+## Core Programs
+
+### 1. Muse & Medium Podcast (`https://tvas.ca/en/podcast`)
+Long-form audio/video conversations with local Toronto artists delving into their creative process, struggles, inspirations, and life behind the work. Episodes are published on YouTube and linked from TVAS.
+
+### 2. Monthly Artist Showcase (`https://tvas.ca/en/showcase`)
+A curated monthly spotlight dedicating sustained visibility to one local artist and their series. Individual showcases are accessible at `https://tvas.ca/en/showcase/{id}` and `https://tvas.ca/fr/showcase/{id}`.
+
+### 3. Connection Experiences & Workshops (`https://tvas.ca/en/workshops`)
+Intimate, artist-led gatherings (typically 8–12 guests for 2.5–3 hours) held in warm community spaces such as La Gloria Mexican Coffee in Toronto. Designed for conversation and hands-on creativity alongside the featured artist rather than formal classroom instruction.
+
+### 4. Village Members Directory (`https://tvas.ca/en/members`)
+Public profiles of participating Toronto-area artists across disciplines including painting, photography, sculpture, digital art, music, writing, mixed media, and multidisciplinary work. Individual artist profiles are accessible at `https://tvas.ca/en/members/{id}` and `https://tvas.ca/fr/members/{id}`.
+
+### 5. For Artists (`https://tvas.ca/en/for-artists`)
+Local Toronto artists can apply or inquire through `https://tvas.ca/en/contact` to:
+1. Share their story on the Muse & Medium podcast.
+2. Exhibit in a monthly showcase spotlight.
+3. Host an intimate creative experience or workshop.
+4. Join the Village Members creative community.
+
+### 6. Creative Partnerships (`https://tvas.ca/en/partnerships`)
+TVAS collaborates with three main partner groups:
+- **Venue Partnerships**: Cafés, hospitality spaces, and neighborhood venues hosting curated showcases and intimate artist events.
+- **Brand Collaborations**: Authentic, story-driven creative partnerships and co-created cultural content with emerging Toronto talent.
+- **Community Organizations**: Accessible cultural programming that strengthens neighborhood bonds through shared art experiences.
+
+## Core Values
+
+- **True Visibility**: Giving local artists a dedicated stage and spotlight so their work resonates.
+- **Human Connection**: Using art as a bridge between creators and the community that supports them.
+- **Creative Community**: Building richer neighborhoods one shared creative experience at a time.
+
+## Machine-Readable Endpoints
+
+- Sitemap: https://tvas.ca/sitemap.xml
+- Robots policy: https://tvas.ca/robots.txt
+- Compact LLM guide: https://tvas.ca/llms.txt
+- Web app manifest: https://tvas.ca/manifest.webmanifest

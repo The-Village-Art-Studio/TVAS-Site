@@ -1,4 +1,3 @@
-import {useTranslations} from 'next-intl';
 import PageHero from '@/components/shared/PageHero';
 import WorkshopCard from '@/components/cards/WorkshopCard';
 import QuoteBlock from '@/components/shared/QuoteBlock';
@@ -7,19 +6,33 @@ import Image from 'next/image';
 import { Coffee, MapPin, Calendar, Star } from 'lucide-react';
 import prisma from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
+import JsonLd from '@/components/shared/JsonLd';
+import {
+  buildBreadcrumbJsonLd,
+  buildEventsJsonLd,
+  buildPageMetadata,
+  localizedUrl,
+} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Pages.Workshops.meta'});
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/workshops',
     title: t('title'),
-    description: t('description')
-  };
+    description: t('description'),
+    image: '/la_gloria_interior.jpeg',
+    imageAlt: 'La Gloria Mexican Coffee — Host venue for The Village Art Studio workshops',
+  });
 }
 
 export default async function WorkshopsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Pages.Workshops' });
+  const [t, navT] = await Promise.all([
+    getTranslations({ locale, namespace: 'Pages.Workshops' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
   
   const events = await prisma.event.findMany({
     orderBy: [
@@ -30,6 +43,27 @@ export default async function WorkshopsPage({ params }: { params: Promise<{ loca
 
   return (
     <main>
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: navT('home'), url: localizedUrl(locale) },
+            { name: navT('workshops'), url: localizedUrl(locale, '/workshops') },
+          ]),
+          buildEventsJsonLd(
+            locale,
+            events.map((event) => ({
+              id: event.id,
+              title: locale === 'fr' ? event.titleFr : event.titleEn,
+              description: locale === 'fr' ? event.descriptionFr : event.descriptionEn,
+              location: locale === 'fr' ? event.locationFr : event.locationEn,
+              eventDate: event.eventDate,
+              imageUrl: event.imageUrl,
+              link: event.link,
+              createdAt: event.createdAt,
+            }))
+          ),
+        ]}
+      />
       <PageHero 
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

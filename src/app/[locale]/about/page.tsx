@@ -1,24 +1,37 @@
-import {useTranslations} from 'next-intl';
 import PageHero from '@/components/shared/PageHero';
 import QuoteBlock from '@/components/shared/QuoteBlock';
 import CTABanner from '@/components/shared/CTABanner';
 import {getTranslations} from 'next-intl/server';
 import { Sparkles, Heart, Users, MapPin } from 'lucide-react';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Pages.About.meta'});
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/about',
     title: t('title'),
-    description: t('description')
-  };
+    description: t('description'),
+    image: '/founder.png',
+    imageAlt: 'Jacky Ho, Founder of The Village Art Studio',
+  });
 }
 
-export default function AboutPage() {
-  const t = useTranslations('Pages.About');
+export default async function AboutPage({params}: {params: Promise<{locale: string}>}) {
+  const {locale} = await params;
+  const t = await getTranslations({locale, namespace: 'Pages.About'});
+  const navT = await getTranslations({locale, namespace: 'Navigation'});
 
   return (
     <main>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: navT('home'), url: localizedUrl(locale) },
+          { name: navT('about'), url: localizedUrl(locale, '/about') },
+        ])}
+      />
       <PageHero 
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}

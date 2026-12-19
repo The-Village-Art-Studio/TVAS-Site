@@ -2,21 +2,35 @@ import PageHero from '@/components/shared/PageHero';
 import { getTranslations } from 'next-intl/server';
 import { Mail, MapPin, MessageSquare, Globe, ArrowRight } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Pages.Contact.meta' });
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/contact',
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
-export default async function ContactPage() {
-  const t = await getTranslations('Pages.Contact');
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const [t, navT] = await Promise.all([
+    getTranslations({ locale, namespace: 'Pages.Contact' }),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
 
   return (
     <main>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: navT('home'), url: localizedUrl(locale) },
+          { name: navT('contact'), url: localizedUrl(locale, '/contact') },
+        ])}
+      />
       <PageHero
         eyebrow={t('hero.eyebrow')}
         headline={t('hero.headline')}
